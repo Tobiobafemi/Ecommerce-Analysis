@@ -24,3 +24,7 @@ data/processed/*
 # Trained models
 models/*.pkl
 models/*.joblib
+
+# macOS system files
+.DS_Store
+
