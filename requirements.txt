@@ -1,7 +1,20 @@
-pandas
+# Data Analysis
 numpy
+pandas
 matplotlib
+seaborn
+scipy
+
+# Machine Learning and NLP
 scikit-learn
-jupyter
-ipykernel
-flask
+joblib
+
+# Web Application
+fastapi
+uvicorn
+pydantic
+jinja2
+
+# Testing
+pytest
+httpx
