@@ -1,0 +1,17 @@
+from pydantic import BaseModel, Field  
+
+class PredictionRequest(BaseModel):
+     
+    title: str = Field(
+        defualt="",
+        max_length=200
+    )
+
+    review_text: str = Field(
+        min_length=1,
+        max_length=5000
+    )
+
+class PredictionResponse(BaseModel):
+    prediction: int = Field(ge=0, le=1)
+    recommendation: str
