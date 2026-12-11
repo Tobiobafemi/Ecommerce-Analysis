@@ -1,5 +1,7 @@
 from fastapi import FastAPI
 from app.routes.prediction import router as prediction_router
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 app = FastAPI(
 
@@ -9,13 +11,12 @@ app = FastAPI(
 )
 
 app.include_router(prediction_router)
+app.mount("/static", StaticFiles(directory="app/static"), name="static")
 
 @app.get("/")
 def homepage():
-    return {
-
-        "message": "Welcome to the E-commerce Recommendation API"
-    }
+    return FileResponse("app/templates/index.html")
+    
 
 @app.get("/health")
 def health_check():

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CommerceAI</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <h1>CommerceAI</h1>
+
+    <p>Customer Recommendation Predictor</p>
+
+
+<form id="prediction-form">
+
+    <label for="title">Review Title</label>
+
+    <input
+        type="text"
+        id="title"
+        name="title"
+        placeholder="Enter review title"
+        maxlength="200"
+    >
+
+    <label for="review_text">Customer Review</label>
+
+    <textarea
+        id="review_text"
+        name="review_text"
+        placeholder="Enter customer review"
+        maxlength="5000"
+        required
+    ></textarea>
+
+    <button type="submit">
+        Analyse Review
+    </button>
+
+</form>
+
+<section id="result" hidden>
+
+    <h2>Prediction Result</h2>
+
+    <p id="recommendation"></p>
+
+    <p id="prediction-value"></p>
+
+</section>
+
+
+<script src="/static/script.js?v=3" defer></script>
+
+</body>
+</html>
