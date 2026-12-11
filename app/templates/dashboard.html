@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Dashboard</title>
+
+    <link rel="stylesheet" href="/static/dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/static/dashboard.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <h1>E-commerce Analytics Dashboard</h1>
+        <p>AI-powered customer review intelligence</p>
+
+        <nav>
+            <a href="/">Review Analysis</a>
+            <a href="/dashboard">Dashboard</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <h3>Total Reviews</h3>
+                <p id="total-reviews">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Recommended</h3>
+                <p id="recommended">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Not Recommended</h3>
+                <p id="not-recommended">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Recommendation Rate</h3>
+                <p id="recommendation-rate">0%</p>
+            </div>
+
+        </section>
+
+        <p id="dashboard-error" role="alert"></p>
+
+        <section class="charts-grid">
+
+            <div class="chart-card">
+                <h2>Recommendation Distribution</h2>
+                <canvas id="recommendationChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h2>Feature Sentiment Breakdown</h2>
+                <canvas id="sentimentChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h2>Average Feature Sentiment</h2>
+                <canvas id="scoreChart"></canvas>
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

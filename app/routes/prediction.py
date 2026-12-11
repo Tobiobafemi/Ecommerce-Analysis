@@ -1,9 +1,7 @@
 from fastapi import APIRouter, Request, HTTPException
 
-from fastapi import APIRouter, Request, HTTPException
-
+from app.database import save_review
 from app.services.sentiment_service import analyse_features
-
 from app.schemas import PredictionRequest, PredictionResponse
 from app.services.model_service import predict_recommendation
 
@@ -26,6 +24,12 @@ def predict(request: PredictionRequest, http_request: Request):
 
     result["feature_sentiment"] = analyse_features(
         request.review_text
+    )
+
+    save_review(
+        request.title,
+        request.review_text,
+        result
     )
 
     return result

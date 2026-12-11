@@ -28,3 +28,6 @@ models/*.joblib
 # macOS system files
 .DS_Store
 
+#Database
+commerce.db
+commerce.db-*
