@@ -27,6 +27,12 @@ class PredictionRequest(BaseModel):
         return value
 
 
+class FeatureSentiment(BaseModel):
+    sentiment: str
+    score: float | None
+
+
 class PredictionResponse(BaseModel):
     prediction: int = Field(ge=0, le=1)
     recommendation: str
+    feature_sentiment: dict[str, FeatureSentiment]

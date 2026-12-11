@@ -8,17 +8,23 @@
 
     <title>CommerceAI</title>
 
-    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/style.css?v=3">
 </head>
 
 <body>
 
     <h1>CommerceAI</h1>
 
+    <form action="/logout" method="post">
+    <button type="submit" class="logout-button">
+        Logout
+    </button>
+</form>
+
     <p>Customer Recommendation Predictor</p>
 
 
-<form id="prediction-form">
+<form id="prediction-form" novalidate>
 
     <label for="title">Review Title</label>
 
@@ -39,25 +45,49 @@
         maxlength="5000"
         required
     ></textarea>
+    <p id="error-message" class="error-message" role="alert" hidden></p>
 
-    <button type="submit">
-        Analyse Review
-    </button>
+   <button type="submit" id="analyse-button">
+    Analyse Review
+</button>
+
+<p id="loading-message" hidden>
+    Processing your review using our machine learning model...
+</p>
 
 </form>
 
-<section id="result" hidden>
+<section id="result" class="result-card" hidden>
 
     <h2>Prediction Result</h2>
 
     <p id="recommendation"></p>
 
+    <p id="prediction-description"></p>
+
     <p id="prediction-value"></p>
 
 </section>
 
+<section id="sentiment-section" class="sentiment-section" hidden>
 
-<script src="/static/script.js?v=3" defer></script>
+    <h2>Product Feature Analysis</h2>
+
+    <p>Customer sentiment towards individual product features.</p>
+
+    <div id="feature-results"></div>
+
+    <div class="business-insights">
+        <h3>Business Insights</h3>
+
+        <p id="positive-insights"></p>
+
+        <p id="negative-insights"></p>
+    </div>
+
+</section>
+
+<script src="/static/script.js?v=8" defer></script>
 
 </body>
 </html>

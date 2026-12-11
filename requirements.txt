@@ -18,3 +18,5 @@ jinja2
 # Testing
 pytest
 httpx
+
+vaderSentiment==3.3.2
